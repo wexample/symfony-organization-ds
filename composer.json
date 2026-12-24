@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-organization-ds",
   "description": "Design system parts of the organization directory: forms and views of a legal identity",
-  "version": "4.0.5",
+  "version": "4.0.6",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -25,8 +25,8 @@
     "wexample/symfony-organization": ">=8.0.0",
     "wexample/symfony-geo": ">=10.0.0",
     "wexample/symfony-geo-ds": ">=3.0.9",
-    "wexample/symfony-forms": ">=24.0.0",
-    "wexample/symfony-helpers": ">=20.0.0",
+    "wexample/symfony-forms": ">=25.0.0",
+    "wexample/symfony-helpers": ">=20.1.0",
     "wexample/symfony-loader": ">=39.0.0",
     "wexample/symfony-user": ">=29.0.0",
     "wexample/symfony-design-system": ">=63.0.0"
