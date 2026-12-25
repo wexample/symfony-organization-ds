@@ -13,7 +13,10 @@
             <span class="block--title-label">{{ '@page::identity' | trans }}</span>
         </div>
         <div class="block--body">
-            {#- What is known of it only: an identifier never given is no line. -#}
+            {#- What is known of it only: an identifier never given is no line.
+                The website is a link when it is a web address; any other
+                scheme stored there is written, never followed. -#}
+            {%- set website_is_web = organization.website and organization.website matches '/^https?:\\/\\//i' -%}
             {{ properties([
                 { key: '@page::nature' | trans, value: ('@page::nature_' ~ (organization.individual ? 'individual' : 'company')) | trans },
                 { key: (identity ~ 'legal_form') | trans, value: organization.legalForm },
@@ -22,7 +25,7 @@
                 { key: '@page::country' | trans, value: organization.country ? organization.country.isoAlpha2Code|country_name(app.request.locale) : null },
                 { key: (identity ~ 'email') | trans, value: organization.email },
                 { key: (identity ~ 'phone') | trans, value: organization.phone },
-                { key: (identity ~ 'website') | trans, value: organization.website ? '<a href="' ~ organization.website|e('html_attr') ~ '" target="_blank" rel="noopener">' ~ organization.website|e ~ '</a>' : null, html: true, break: true },
+                { key: (identity ~ 'website') | trans, value: organization.website ? (website_is_web ? '<a href="' ~ organization.website|e('html_attr') ~ '" target="_blank" rel="noopener">' ~ organization.website|e ~ '</a>' : organization.website|e) : null, html: true, break: true },
             ]|filter(item => item.value), { columns: true }) }}
         </div>
     </section>
