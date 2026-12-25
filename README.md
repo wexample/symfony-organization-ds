@@ -1,6 +1,6 @@
 # symfony-organization-ds
 
-Version: 4.0.6
+Version: 5.0.0
 
 Design system parts of the organization directory: forms and views of a legal identity
 
